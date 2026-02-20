@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ad Soyad | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      line-height: 1.6;
+    }
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+    header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+    header p {
+      font-size: 1.2rem;
+      margin-top: 15px;
+      opacity: 0.9;
+    }
+    .btn {
+      margin-top: 25px;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: #00c6ff;
+      color: #000;
+    }
+    .btn-primary:hover {
+      background: #00e0ff;
+      transform: scale(1.05);
+    }
+    section {
+      padding: 80px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2rem;
+    }
+    .about, .skills, .projects {
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 40px;
+      backdrop-filter: blur(10px);
+    }
+    .skills ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      list-style: none;
+    }
+    .skills li {
+      background: #00c6ff;
+      color: black;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .project-card {
+      background: rgba(255,255,255,0.08);
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.15);
+    }
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: rgba(0,0,0,0.4);
+      margin-top: 40px;
+    }
+    @media(max-width: 768px) {
+      header h1 { font-size: 2.2rem; }
+      section { padding: 50px 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Servet Duran</h1>
+  <p>Yazılım Mühendisliği Öğrencisi | Frontend Developer | Staj Adayı</p>
+  <a href="https://www.linkedin.com/in/servet-duran-23151238a/" target="_blank" class="btn btn-primary">LinkedIn Profilim</a>
+</header>
+
+<section>
+  <h2>Hakkımda</h2>
+  <div class="about">
+    <p>
+      Yazılım geliştirmeye tutkulu, öğrenmeye açık ve ekip çalışmasına uyumlu bir geliştiriciyim. 
+      Modern web teknolojileriyle projeler geliştiriyor ve sürekli kendimi geliştirmeye odaklanıyorum.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>Yeteneklerim</h2>
+  <div class="skills">
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+      <li>React</li>
+      <li>Python</li>
+      <li>Git</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Projelerim</h2>
+  <div class="projects">
+    <div class="project-card">
+      <h3>Proje 1</h3>
+      <p>Kısa proje açıklaması buraya yazılır.</p>
+    </div>
+    <div class="project-card">
+      <h3>Proje 2</h3>
+      <p>Kısa proje açıklaması buraya yazılır.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Servet Duran | Tüm Hakları Saklıdır</p>
+</footer>
+
+</body>
+</html>
