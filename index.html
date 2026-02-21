@@ -1,155 +1,1095 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="scroll-smooth">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ad Soyad | Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-      color: white;
-      line-height: 1.6;
-    }
-    header {
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 20px;
-    }
-    header h1 {
-      font-size: 3rem;
-      font-weight: 700;
-    }
-    header p {
-      font-size: 1.2rem;
-      margin-top: 15px;
-      opacity: 0.9;
-    }
-    .btn {
-      margin-top: 25px;
-      padding: 12px 25px;
-      border-radius: 30px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: 0.3s ease;
-      display: inline-block;
-    }
-    .btn-primary {
-      background: #00c6ff;
-      color: #000;
-    }
-    .btn-primary:hover {
-      background: #00e0ff;
-      transform: scale(1.05);
-    }
-    section {
-      padding: 80px 20px;
-      max-width: 1100px;
-      margin: auto;
-    }
-    h2 {
-      text-align: center;
-      margin-bottom: 40px;
-      font-size: 2rem;
-    }
-    .about, .skills, .projects {
-      background: rgba(255,255,255,0.05);
-      border-radius: 20px;
-      padding: 40px;
-      backdrop-filter: blur(10px);
-    }
-    .skills ul {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 15px;
-      list-style: none;
-    }
-    .skills li {
-      background: #00c6ff;
-      color: black;
-      padding: 10px 20px;
-      border-radius: 20px;
-      font-weight: 600;
-    }
-    .project-card {
-      background: rgba(255,255,255,0.08);
-      padding: 20px;
-      border-radius: 15px;
-      margin-bottom: 20px;
-      transition: 0.3s;
-    }
-    .project-card:hover {
-      transform: translateY(-5px);
-      background: rgba(255,255,255,0.15);
-    }
-    footer {
-      text-align: center;
-      padding: 30px;
-      background: rgba(0,0,0,0.4);
-      margin-top: 40px;
-    }
-    @media(max-width: 768px) {
-      header h1 { font-size: 2.2rem; }
-      section { padding: 50px 15px; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servet | Yazılım Mühendisliği Portfolyosu</title>
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#050505',
+                        darker: '#0a0a0a',
+                        card: '#111111',
+                        neon: {
+                            blue: '#00f0ff',
+                            purple: '#8a2be2',
+                        }
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            }
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+
+        .glass-nav {
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(17, 17, 17, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(138, 43, 226, 0.3);
+            border-color: rgba(138, 43, 226, 0.5);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #00f0ff, #8a2be2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #8a2be2, #00f0ff);
+            background-size: 200% auto;
+            transition: 0.5s;
+        }
+
+        .btn-primary:hover {
+            background-position: right center;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
 </head>
-<body>
 
-<header>
-  <h1>Servet Duran</h1>
-  <p>Yazılım Mühendisliği Öğrencisi | Frontend Developer | Staj Adayı</p>
-  <a href="https://www.linkedin.com/in/servet-duran-23151238a/" target="_blank" class="btn btn-primary">LinkedIn Profilim</a>
-</header>
+<body class="antialiased selection:bg-neon-purple selection:text-white relative">
 
-<section>
-  <h2>Hakkımda</h2>
-  <div class="about">
-    <p>
-      Yazılım geliştirmeye tutkulu, öğrenmeye açık ve ekip çalışmasına uyumlu bir geliştiriciyim. 
-      Modern web teknolojileriyle projeler geliştiriyor ve sürekli kendimi geliştirmeye odaklanıyorum.
-    </p>
-  </div>
-</section>
-
-<section>
-  <h2>Yeteneklerim</h2>
-  <div class="skills">
-    <ul>
-      <li>HTML</li>
-      <li>CSS</li>
-      <li>JavaScript</li>
-      <li>React</li>
-      <li>Python</li>
-      <li>Git</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Projelerim</h2>
-  <div class="projects">
-    <div class="project-card">
-      <h3>Proje 1</h3>
-      <p>Kısa proje açıklaması buraya yazılır.</p>
+    <!-- Background Decorative Elements -->
+    <div class="fixed inset-0 w-full h-full overflow-hidden pointer-events-none -z-10">
+        <div
+            class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-neon-purple/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob">
+        </div>
+        <div
+            class="absolute top-[20%] right-[-10%] w-96 h-96 bg-neon-blue/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob [animation-delay:2s]">
+        </div>
+        <div
+            class="absolute bottom-[-20%] left-[20%] w-96 h-96 bg-neon-purple/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob [animation-delay:4s]">
+        </div>
     </div>
-    <div class="project-card">
-      <h3>Proje 2</h3>
-      <p>Kısa proje açıklaması buraya yazılır.</p>
-    </div>
-  </div>
-</section>
 
-<footer>
-  <p>© 2026 Servet Duran | Tüm Hakları Saklıdır</p>
-</footer>
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300 py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-display font-bold text-white tracking-tighter">
+                Servet<span class="text-neon-blue">.</span>
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#about" class="hover:text-neon-blue transition-colors">Hakkımda</a>
+                <a href="#skills" class="hover:text-neon-blue transition-colors">Yetenekler</a>
+                <a href="#projects" class="hover:text-neon-blue transition-colors">Projeler</a>
+                <a href="#contact" class="hover:text-neon-blue transition-colors">İletişim</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-white focus:outline-none" id="mobile-menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden absolute top-full left-0 w-full glass-nav flex-col p-6 space-y-4 text-center border-b border-white/10"
+            id="mobile-menu">
+            <a href="#about" class="block hover:text-neon-blue">Hakkımda</a>
+            <a href="#skills" class="block hover:text-neon-blue">Yetenekler</a>
+            <a href="#projects" class="block hover:text-neon-blue">Projeler</a>
+            <a href="#contact" class="block hover:text-neon-blue">İletişim</a>
+        </div>
+    </nav>
 
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex flex-col justify-center items-center relative pt-20">
+        <div class="container mx-auto px-6 flex flex-col items-center text-center reveal">
+            <div
+                class="inline-block px-4 py-1.5 rounded-full border border-neon-blue/30 bg-neon-blue/10 text-neon-blue text-sm font-semibold tracking-wide mb-6">
+                Yazılım Geliştirici & Ürün Mimarı
+            </div>
+            <h1 class="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight max-w-4xl">
+                Merhaba, Ben Servet. Geleneksel sorunlara <br class="hidden md:block">
+                <span class="text-gradient">modern yazılım çözümleri</span> üretiyorum.
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">
+                Haliç Üniversitesi Bilgisayar Programcılığı öğrencisiyim. Fikirden ürüne giden yolda; web, mobil ve veri
+                tabanı mimarilerini bir araya getirerek ölçeklenebilir sistemler tasarlıyorum.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="#projects"
+                    class="btn-primary text-white px-8 py-3.5 rounded-full font-semibold flex items-center justify-center gap-2">
+                    <i data-lucide="briefcase" class="w-5 h-5"></i> Projelerimi İncele
+                </a>
+                <a href="#"
+                    class="px-8 py-3.5 rounded-full font-semibold border border-gray-700 hover:border-white hover:bg-white/5 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="download" class="w-5 h-5"></i> CV İndir
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-gray-500 hover:text-white transition-colors">
+                <i data-lucide="chevron-down" class="w-8 h-8"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Why Me / About Section -->
+    <section id="about" class="py-20 relative z-10">
+        <div class="container mx-auto px-6 reveal">
+            <div class="max-w-4xl mx-auto glass-card rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-neon-purple/20 blur-3xl"></div>
+
+                <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6 flex items-center gap-3">
+                    <i data-lucide="cpu" class="text-neon-purple"></i> Çalışma Disiplinim: Neden Ben?
+                </h2>
+
+                <div class="space-y-6 text-gray-300 text-lg leading-relaxed">
+                    <p>
+                        "Ben sadece kod yazmam, bir ürün geliştiririm ve sistem tasarlarım."
+                    </p>
+                    <p>
+                        İyi derecede İngilizce bilgim sayesinde küresel kaynakları anlık olarak takip ediyor,
+                        teknolojinin hızına adapte oluyorum. Benim için bir projenin başarısı sadece hatasız çalışması
+                        değil; kullanıcı deneyimi, iş modeli (B2B/B2C) ve veri akışının kusursuz bir uyum içinde
+                        olmasıdır.
+                    </p>
+                    <div class="border-l-4 border-neon-blue pl-6 py-2 italic text-gray-400">
+                        "Verilen görevi standart bir şekilde yapmakla kalmam; sistemin bütününü analiz eder,
+                        darboğazları tespit eder ve işverenim için optimizasyon önerileri sunarım. Yenilikçilik ve
+                        yüksek adaptasyon yeteneğim en büyük gücümdür."
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20">
+        <div class="container mx-auto px-6 reveal">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-white mb-4">Teknoloji & Yetenekler</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Full-stack yaklaşımıyla projeler geliştirirken kullandığım
+                    anahtar teknolojiler ve mimariler.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Mobile & Frontend -->
+                <div class="glass-card rounded-2xl p-8 border-t-2 border-t-neon-blue">
+                    <div class="w-12 h-12 rounded-xl bg-neon-blue/10 flex items-center justify-center mb-6">
+                        <i data-lucide="smartphone" class="text-neon-blue w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Mobil & Frontend</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">React
+                            Native</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">Expo</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">React.js</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">HTML/CSS</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">Tailwind
+                            CSS</span>
+                    </div>
+                </div>
+
+                <!-- Backend & Database -->
+                <div class="glass-card rounded-2xl p-8 border-t-2 border-t-neon-purple">
+                    <div class="w-12 h-12 rounded-xl bg-neon-purple/10 flex items-center justify-center mb-6">
+                        <i data-lucide="database" class="text-neon-purple w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Backend & Veri Tabanı</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">Python</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">Flask</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">Django
+                            (REST)</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">Node.js</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">MySQL</span>
+                        <span
+                            class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">PostgreSQL</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">Firebase</span>
+                    </div>
+                </div>
+
+                <!-- Systems & Architecture -->
+                <div class="glass-card rounded-2xl p-8 border-t-2 border-t-white">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mb-6">
+                        <i data-lucide="network" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Sistemler & Konseptler</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm text-gray-300">B2B
+                            / B2C Mimarileri</span>
+                        <span
+                            class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm text-gray-300">Oyunlaştırma
+                            (Gamification)</span>
+                        <span
+                            class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm text-gray-300">Web
+                            Scraping</span>
+                        <span
+                            class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm text-gray-300">JWT
+                            Kimlik Doğrulama</span>
+                        <span
+                            class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm text-gray-300">API
+                            Tasarımı</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-white mb-4">Vitrindeki Ürünler</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Sadece kod parçacıkları değil, gerçek hayat problemlerine
+                    uçtan uca çözümler sunan projelerim.</p>
+            </div>
+
+            <!-- Main Featured Project -->
+            <div class="glass-card rounded-3xl p-1 mb-12 reveal overflow-hidden relative group">
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-neon-blue/20 to-neon-purple/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+                <div
+                    class="bg-card rounded-[22px] p-8 md:p-10 relative z-10 flex flex-col md:flex-row gap-8 items-center border border-white/5">
+
+                    <div class="w-full md:w-2/3">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span
+                                class="px-3 py-1 bg-neon-purple/20 text-neon-purple text-xs font-bold rounded-full uppercase tracking-wider">Ana
+                                Odak Proje</span>
+                            <span class="flex items-center gap-1 text-gray-400 text-sm"><i data-lucide="users"
+                                    class="w-4 h-4"></i> B2B2C Model</span>
+                        </div>
+                        <h3 class="text-3xl font-display font-bold text-white mb-4">Oyunlaştırılmış İndirim & Referans
+                            Platformu</h3>
+
+                        <div class="space-y-4 mb-6">
+                            <div>
+                                <span class="text-neon-blue font-semibold block mb-1">Problem:</span>
+                                <p class="text-gray-300 text-sm leading-relaxed">Satıcıların, geri dönüşümü (ROI) düşük
+                                    olan standart reklamlara büyük bütçeler harcaması ve genç kullanıcıların marka
+                                    sadakati eksikliği.</p>
+                            </div>
+                            <div>
+                                <span class="text-neon-purple font-semibold block mb-1">Çözüm:</span>
+                                <p class="text-gray-300 text-sm leading-relaxed">Satıcının kendi kurallarını/görevlerini
+                                    belirleyebildiği dinamik bir mobil sistem. Kullanıcılar görevleri tamamlar, referans
+                                    koduyla arkadaş davet eder ve ücretsiz hediyeler/indirimler kazanır. Reklam bütçesi
+                                    doğrudan ürüne ve kullanıcı etkileşimine yönlendirilerek organik sirkülasyon
+                                    sağlanır.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-3 py-1 bg-gray-800 rounded-md text-xs text-gray-300">React Native</span>
+                            <span class="px-3 py-1 bg-gray-800 rounded-md text-xs text-gray-300">Expo</span>
+                            <span class="px-3 py-1 bg-gray-800 rounded-md text-xs text-gray-300">Python</span>
+                            <span class="px-3 py-1 bg-gray-800 rounded-md text-xs text-gray-300">MySQL</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full md:w-1/3 flex justify-center">
+                        <!-- Abstract App Representation -->
+                        <div
+                            class="relative w-48 h-96 bg-darker rounded-[2rem] border-4 border-gray-800 shadow-2xl flex flex-col items-center justify-center overflow-hidden">
+                            <div class="absolute top-0 w-full h-6 bg-gray-800 rounded-t-xl"></div>
+                            <i data-lucide="gift" class="w-16 h-16 text-neon-purple mb-4 animate-pulse"></i>
+                            <div class="text-center px-4">
+                                <div class="w-24 h-2 bg-gray-700 rounded-full mx-auto mb-2"></div>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full mx-auto"></div>
+                            </div>
+                            <!-- Mock UI Elements -->
+                            <div
+                                class="absolute bottom-10 w-3/4 h-12 bg-neon-blue/20 border border-neon-blue rounded-xl flex items-center justify-center">
+                                <span class="text-neon-blue text-xs font-bold">Kodu Paylaş</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 reveal">
+
+                <!-- Project 2 -->
+                <div class="glass-card rounded-2xl p-8 flex flex-col">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-white">DKP (Dijital Karkas Pazarı)</h3>
+                        <i data-lucide="server" class="text-gray-500"></i>
+                    </div>
+                    <div class="mb-6 flex-grow">
+                        <p class="text-gray-400 text-sm mb-3"><strong class="text-gray-200">Problem:</strong> Toptan et
+                            ticaretindeki operasyonel karmaşıklık ve güvenli iletişim eksikliği.</p>
+                        <p class="text-gray-400 text-sm"><strong class="text-gray-200">Çözüm:</strong> B2B pazar yeri
+                            için tasarlanmış sağlam bir backend mimarisi. JWT kimlik doğrulaması içeren güvenli API
+                            altyapısı geliştirildi.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                        <span class="text-xs text-neon-purple font-semibold">Django</span>
+                        <span class="text-xs text-neon-purple font-semibold">PostgreSQL</span>
+                        <span class="text-xs text-neon-purple font-semibold">REST API</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass-card rounded-2xl p-8 flex flex-col">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-white">Sosyal Trend Platformu</h3>
+                        <i data-lucide="trending-up" class="text-gray-500"></i>
+                    </div>
+                    <div class="mb-6 flex-grow">
+                        <p class="text-gray-400 text-sm mb-3"><strong class="text-gray-200">Problem:</strong>
+                            Kullanıcıların farklı platformlardaki popüler içerikleri ayrı ayrı takip etme zorunluluğu.
+                        </p>
+                        <p class="text-gray-400 text-sm"><strong class="text-gray-200">Çözüm:</strong> YouTube,
+                            Instagram ve Facebook trendlerini tek bir çatı altında toplayan Full-Stack içerik analiz
+                            aracı.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                        <span class="text-xs text-neon-blue font-semibold">React</span>
+                        <span class="text-xs text-neon-blue font-semibold">Node.js</span>
+                        <span class="text-xs text-neon-blue font-semibold">Firebase</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="glass-card rounded-2xl p-8 flex flex-col">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-white">Akıllı İçerik Bulucu</h3>
+                        <i data-lucide="search" class="text-gray-500"></i>
+                    </div>
+                    <div class="mb-6 flex-grow">
+                        <p class="text-gray-400 text-sm mb-3"><strong class="text-gray-200">Amacı:</strong> Belirli
+                            anahtar kelimelere göre web üzerinden veri toplamak (scraping) ve bunları anlamlı raporlar
+                            haline getirmek.</p>
+                        <p class="text-gray-400 text-sm"><strong class="text-gray-200">Özellik:</strong> Modüler yapısı
+                            sayesinde farklı web kaynaklarına kolayca entegre olabilen veri botu.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                        <span class="text-xs text-gray-300 font-semibold">Python</span>
+                        <span class="text-xs text-gray-300 font-semibold">Flask</span>
+                        <span class="text-xs text-gray-300 font-semibold">BeautifulSoup</span>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="glass-card rounded-2xl p-8 flex flex-col">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-white">Online Pişti Oyunu</h3>
+                        <i data-lucide="gamepad-2" class="text-gray-500"></i>
+                    </div>
+                    <div class="mb-6 flex-grow">
+                        <p class="text-gray-400 text-sm mb-3"><strong class="text-gray-200">Odak Noktası:</strong> Çok
+                            kullanıcılı sistemlerde gerçek zamanlı (real-time) veri senkronizasyonu yeteneğini
+                            göstermek.</p>
+                        <p class="text-gray-400 text-sm"><strong class="text-gray-200">Özellik:</strong> Web tabanlı,
+                            gecikmesiz çalışan soket mimarisi tabanlı çok oyunculu kart oyunu.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                        <span class="text-xs text-gray-300 font-semibold">HTML/JS</span>
+                        <span class="text-xs text-gray-300 font-semibold">Firebase Realtime DB</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <section id="contact" class="py-20 relative">
+        <div class="container mx-auto px-6 max-w-4xl reveal">
+            <div class="glass-card rounded-3xl p-8 md:p-12 text-center">
+                <h2 class="text-3xl font-display font-bold text-white mb-4">Benimle İletişime Geçin</h2>
+                <p class="text-gray-400 mb-8">Staj olanakları, yenilikçi projeler veya sadece teknoloji üzerine sohbet
+                    etmek için mesaj gönderebilirsiniz.</p>
+
+                <form id="contact-form" class="space-y-4 max-w-xl mx-auto mb-10 text-left">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" placeholder="Adınız Soyadınız"
+                            class="w-full bg-darker border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-neon-blue transition-colors">
+                        <input type="email" placeholder="E-posta Adresiniz"
+                            class="w-full bg-darker border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-neon-blue transition-colors">
+                    </div>
+                    <textarea rows="4" placeholder="Mesajınız..."
+                        class="w-full bg-darker border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-neon-blue transition-colors resize-none"></textarea>
+                    <button type="submit" class="w-full btn-primary text-white font-bold py-3 rounded-xl">Mesaj
+                        Gönder</button>
+                </form>
+
+                <div class="flex justify-center items-center gap-6 border-t border-white/10 pt-8 mt-8">
+                    <a href="#"
+                        class="text-gray-400 hover:text-white transition-colors p-2 bg-gray-800/50 rounded-full hover:bg-neon-blue/20">
+                        <i data-lucide="github" class="w-6 h-6"></i>
+                    </a>
+                    <a href="#"
+                        class="text-gray-400 hover:text-white transition-colors p-2 bg-gray-800/50 rounded-full hover:bg-neon-blue/20">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </a>
+                    <a href="mailto:ornek@email.com"
+                        class="text-gray-400 hover:text-white transition-colors p-2 bg-gray-800/50 rounded-full hover:bg-neon-blue/20">
+                        <i data-lucide="mail" class="w-6 h-6"></i>
+                    </a>
+                </div>
+                <p class="text-gray-600 text-sm mt-6">© 2026 Servet. Tüm hakları saklıdır. Geleneksel sorunlara, modern
+                    çözümler.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        // Close mobile menu on click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // Form Submission Prevent Default (Demo)
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Mesajınız başarıyla simüle edildi! Gerçek kullanımda buraya bir backend entegrasyonu (örn: Formspree veya PHP) gerekecektir.');
+            e.target.reset();
+        });
+
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 150;
+
+            revealElements.forEach((el) => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+    </script>
 </body>
+
+</html><!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servet | Yazılım Mühendisliği Portfolyosu</title>
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#050505',
+                        darker: '#0a0a0a',
+                        card: '#111111',
+                        neon: {
+                            blue: '#00f0ff',
+                            purple: '#8a2be2',
+                        }
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            }
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+
+        .glass-nav {
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(17, 17, 17, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(138, 43, 226, 0.3);
+            border-color: rgba(138, 43, 226, 0.5);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #00f0ff, #8a2be2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #8a2be2, #00f0ff);
+            background-size: 200% auto;
+            transition: 0.5s;
+        }
+
+        .btn-primary:hover {
+            background-position: right center;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-neon-purple selection:text-white relative">
+
+    <!-- Background Decorative Elements -->
+    <div class="fixed inset-0 w-full h-full overflow-hidden pointer-events-none -z-10">
+        <div
+            class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-neon-purple/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob">
+        </div>
+        <div
+            class="absolute top-[20%] right-[-10%] w-96 h-96 bg-neon-blue/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob [animation-delay:2s]">
+        </div>
+        <div
+            class="absolute bottom-[-20%] left-[20%] w-96 h-96 bg-neon-purple/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob [animation-delay:4s]">
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300 py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-display font-bold text-white tracking-tighter">
+                Servet<span class="text-neon-blue">.</span>
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#about" class="hover:text-neon-blue transition-colors">Hakkımda</a>
+                <a href="#skills" class="hover:text-neon-blue transition-colors">Yetenekler</a>
+                <a href="#projects" class="hover:text-neon-blue transition-colors">Projeler</a>
+                <a href="#contact" class="hover:text-neon-blue transition-colors">İletişim</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-white focus:outline-none" id="mobile-menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden absolute top-full left-0 w-full glass-nav flex-col p-6 space-y-4 text-center border-b border-white/10"
+            id="mobile-menu">
+            <a href="#about" class="block hover:text-neon-blue">Hakkımda</a>
+            <a href="#skills" class="block hover:text-neon-blue">Yetenekler</a>
+            <a href="#projects" class="block hover:text-neon-blue">Projeler</a>
+            <a href="#contact" class="block hover:text-neon-blue">İletişim</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex flex-col justify-center items-center relative pt-20">
+        <div class="container mx-auto px-6 flex flex-col items-center text-center reveal">
+            <div
+                class="inline-block px-4 py-1.5 rounded-full border border-neon-blue/30 bg-neon-blue/10 text-neon-blue text-sm font-semibold tracking-wide mb-6">
+                Yazılım Geliştirici & Ürün Mimarı
+            </div>
+            <h1 class="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight max-w-4xl">
+                Merhaba, Ben Servet. Geleneksel sorunlara <br class="hidden md:block">
+                <span class="text-gradient">modern yazılım çözümleri</span> üretiyorum.
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">
+                Haliç Üniversitesi Bilgisayar Programcılığı öğrencisiyim. Fikirden ürüne giden yolda; web, mobil ve veri
+                tabanı mimarilerini bir araya getirerek ölçeklenebilir sistemler tasarlıyorum.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="#projects"
+                    class="btn-primary text-white px-8 py-3.5 rounded-full font-semibold flex items-center justify-center gap-2">
+                    <i data-lucide="briefcase" class="w-5 h-5"></i> Projelerimi İncele
+                </a>
+                <a href="#"
+                    class="px-8 py-3.5 rounded-full font-semibold border border-gray-700 hover:border-white hover:bg-white/5 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="download" class="w-5 h-5"></i> CV İndir
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-gray-500 hover:text-white transition-colors">
+                <i data-lucide="chevron-down" class="w-8 h-8"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Why Me / About Section -->
+    <section id="about" class="py-20 relative z-10">
+        <div class="container mx-auto px-6 reveal">
+            <div class="max-w-4xl mx-auto glass-card rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-neon-purple/20 blur-3xl"></div>
+
+                <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6 flex items-center gap-3">
+                    <i data-lucide="cpu" class="text-neon-purple"></i> Çalışma Disiplinim: Neden Ben?
+                </h2>
+
+                <div class="space-y-6 text-gray-300 text-lg leading-relaxed">
+                    <p>
+                        "Ben sadece kod yazmam, bir ürün geliştiririm ve sistem tasarlarım."
+                    </p>
+                    <p>
+                        İyi derecede İngilizce bilgim sayesinde küresel kaynakları anlık olarak takip ediyor,
+                        teknolojinin hızına adapte oluyorum. Benim için bir projenin başarısı sadece hatasız çalışması
+                        değil; kullanıcı deneyimi, iş modeli (B2B/B2C) ve veri akışının kusursuz bir uyum içinde
+                        olmasıdır.
+                    </p>
+                    <div class="border-l-4 border-neon-blue pl-6 py-2 italic text-gray-400">
+                        "Verilen görevi standart bir şekilde yapmakla kalmam; sistemin bütününü analiz eder,
+                        darboğazları tespit eder ve işverenim için optimizasyon önerileri sunarım. Yenilikçilik ve
+                        yüksek adaptasyon yeteneğim en büyük gücümdür."
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20">
+        <div class="container mx-auto px-6 reveal">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-white mb-4">Teknoloji & Yetenekler</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Full-stack yaklaşımıyla projeler geliştirirken kullandığım
+                    anahtar teknolojiler ve mimariler.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Mobile & Frontend -->
+                <div class="glass-card rounded-2xl p-8 border-t-2 border-t-neon-blue">
+                    <div class="w-12 h-12 rounded-xl bg-neon-blue/10 flex items-center justify-center mb-6">
+                        <i data-lucide="smartphone" class="text-neon-blue w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Mobil & Frontend</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">React
+                            Native</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">Expo</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">React.js</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">HTML/CSS</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">Tailwind
+                            CSS</span>
+                    </div>
+                </div>
+
+                <!-- Backend & Database -->
+                <div class="glass-card rounded-2xl p-8 border-t-2 border-t-neon-purple">
+                    <div class="w-12 h-12 rounded-xl bg-neon-purple/10 flex items-center justify-center mb-6">
+                        <i data-lucide="database" class="text-neon-purple w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Backend & Veri Tabanı</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">Python</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">Flask</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">Django
+                            (REST)</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">Node.js</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">MySQL</span>
+                        <span
+                            class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">PostgreSQL</span>
+                        <span class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm">Firebase</span>
+                    </div>
+                </div>
+
+                <!-- Systems & Architecture -->
+                <div class="glass-card rounded-2xl p-8 border-t-2 border-t-white">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mb-6">
+                        <i data-lucide="network" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Sistemler & Konseptler</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm text-gray-300">B2B
+                            / B2C Mimarileri</span>
+                        <span
+                            class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm text-gray-300">Oyunlaştırma
+                            (Gamification)</span>
+                        <span
+                            class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm text-gray-300">Web
+                            Scraping</span>
+                        <span
+                            class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm text-gray-300">JWT
+                            Kimlik Doğrulama</span>
+                        <span
+                            class="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-sm text-gray-300">API
+                            Tasarımı</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-white mb-4">Vitrindeki Ürünler</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Sadece kod parçacıkları değil, gerçek hayat problemlerine
+                    uçtan uca çözümler sunan projelerim.</p>
+            </div>
+
+            <!-- Main Featured Project -->
+            <div class="glass-card rounded-3xl p-1 mb-12 reveal overflow-hidden relative group">
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-neon-blue/20 to-neon-purple/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+                <div
+                    class="bg-card rounded-[22px] p-8 md:p-10 relative z-10 flex flex-col md:flex-row gap-8 items-center border border-white/5">
+
+                    <div class="w-full md:w-2/3">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span
+                                class="px-3 py-1 bg-neon-purple/20 text-neon-purple text-xs font-bold rounded-full uppercase tracking-wider">Ana
+                                Odak Proje</span>
+                            <span class="flex items-center gap-1 text-gray-400 text-sm"><i data-lucide="users"
+                                    class="w-4 h-4"></i> B2B2C Model</span>
+                        </div>
+                        <h3 class="text-3xl font-display font-bold text-white mb-4">Oyunlaştırılmış İndirim & Referans
+                            Platformu</h3>
+
+                        <div class="space-y-4 mb-6">
+                            <div>
+                                <span class="text-neon-blue font-semibold block mb-1">Problem:</span>
+                                <p class="text-gray-300 text-sm leading-relaxed">Satıcıların, geri dönüşümü (ROI) düşük
+                                    olan standart reklamlara büyük bütçeler harcaması ve genç kullanıcıların marka
+                                    sadakati eksikliği.</p>
+                            </div>
+                            <div>
+                                <span class="text-neon-purple font-semibold block mb-1">Çözüm:</span>
+                                <p class="text-gray-300 text-sm leading-relaxed">Satıcının kendi kurallarını/görevlerini
+                                    belirleyebildiği dinamik bir mobil sistem. Kullanıcılar görevleri tamamlar, referans
+                                    koduyla arkadaş davet eder ve ücretsiz hediyeler/indirimler kazanır. Reklam bütçesi
+                                    doğrudan ürüne ve kullanıcı etkileşimine yönlendirilerek organik sirkülasyon
+                                    sağlanır.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-3 py-1 bg-gray-800 rounded-md text-xs text-gray-300">React Native</span>
+                            <span class="px-3 py-1 bg-gray-800 rounded-md text-xs text-gray-300">Expo</span>
+                            <span class="px-3 py-1 bg-gray-800 rounded-md text-xs text-gray-300">Python</span>
+                            <span class="px-3 py-1 bg-gray-800 rounded-md text-xs text-gray-300">MySQL</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full md:w-1/3 flex justify-center">
+                        <!-- Abstract App Representation -->
+                        <div
+                            class="relative w-48 h-96 bg-darker rounded-[2rem] border-4 border-gray-800 shadow-2xl flex flex-col items-center justify-center overflow-hidden">
+                            <div class="absolute top-0 w-full h-6 bg-gray-800 rounded-t-xl"></div>
+                            <i data-lucide="gift" class="w-16 h-16 text-neon-purple mb-4 animate-pulse"></i>
+                            <div class="text-center px-4">
+                                <div class="w-24 h-2 bg-gray-700 rounded-full mx-auto mb-2"></div>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full mx-auto"></div>
+                            </div>
+                            <!-- Mock UI Elements -->
+                            <div
+                                class="absolute bottom-10 w-3/4 h-12 bg-neon-blue/20 border border-neon-blue rounded-xl flex items-center justify-center">
+                                <span class="text-neon-blue text-xs font-bold">Kodu Paylaş</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 reveal">
+
+                <!-- Project 2 -->
+                <div class="glass-card rounded-2xl p-8 flex flex-col">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-white">DKP (Dijital Karkas Pazarı)</h3>
+                        <i data-lucide="server" class="text-gray-500"></i>
+                    </div>
+                    <div class="mb-6 flex-grow">
+                        <p class="text-gray-400 text-sm mb-3"><strong class="text-gray-200">Problem:</strong> Toptan et
+                            ticaretindeki operasyonel karmaşıklık ve güvenli iletişim eksikliği.</p>
+                        <p class="text-gray-400 text-sm"><strong class="text-gray-200">Çözüm:</strong> B2B pazar yeri
+                            için tasarlanmış sağlam bir backend mimarisi. JWT kimlik doğrulaması içeren güvenli API
+                            altyapısı geliştirildi.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                        <span class="text-xs text-neon-purple font-semibold">Django</span>
+                        <span class="text-xs text-neon-purple font-semibold">PostgreSQL</span>
+                        <span class="text-xs text-neon-purple font-semibold">REST API</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass-card rounded-2xl p-8 flex flex-col">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-white">Sosyal Trend Platformu</h3>
+                        <i data-lucide="trending-up" class="text-gray-500"></i>
+                    </div>
+                    <div class="mb-6 flex-grow">
+                        <p class="text-gray-400 text-sm mb-3"><strong class="text-gray-200">Problem:</strong>
+                            Kullanıcıların farklı platformlardaki popüler içerikleri ayrı ayrı takip etme zorunluluğu.
+                        </p>
+                        <p class="text-gray-400 text-sm"><strong class="text-gray-200">Çözüm:</strong> YouTube,
+                            Instagram ve Facebook trendlerini tek bir çatı altında toplayan Full-Stack içerik analiz
+                            aracı.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                        <span class="text-xs text-neon-blue font-semibold">React</span>
+                        <span class="text-xs text-neon-blue font-semibold">Node.js</span>
+                        <span class="text-xs text-neon-blue font-semibold">Firebase</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="glass-card rounded-2xl p-8 flex flex-col">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-white">Akıllı İçerik Bulucu</h3>
+                        <i data-lucide="search" class="text-gray-500"></i>
+                    </div>
+                    <div class="mb-6 flex-grow">
+                        <p class="text-gray-400 text-sm mb-3"><strong class="text-gray-200">Amacı:</strong> Belirli
+                            anahtar kelimelere göre web üzerinden veri toplamak (scraping) ve bunları anlamlı raporlar
+                            haline getirmek.</p>
+                        <p class="text-gray-400 text-sm"><strong class="text-gray-200">Özellik:</strong> Modüler yapısı
+                            sayesinde farklı web kaynaklarına kolayca entegre olabilen veri botu.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                        <span class="text-xs text-gray-300 font-semibold">Python</span>
+                        <span class="text-xs text-gray-300 font-semibold">Flask</span>
+                        <span class="text-xs text-gray-300 font-semibold">BeautifulSoup</span>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="glass-card rounded-2xl p-8 flex flex-col">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-white">Online Pişti Oyunu</h3>
+                        <i data-lucide="gamepad-2" class="text-gray-500"></i>
+                    </div>
+                    <div class="mb-6 flex-grow">
+                        <p class="text-gray-400 text-sm mb-3"><strong class="text-gray-200">Odak Noktası:</strong> Çok
+                            kullanıcılı sistemlerde gerçek zamanlı (real-time) veri senkronizasyonu yeteneğini
+                            göstermek.</p>
+                        <p class="text-gray-400 text-sm"><strong class="text-gray-200">Özellik:</strong> Web tabanlı,
+                            gecikmesiz çalışan soket mimarisi tabanlı çok oyunculu kart oyunu.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                        <span class="text-xs text-gray-300 font-semibold">HTML/JS</span>
+                        <span class="text-xs text-gray-300 font-semibold">Firebase Realtime DB</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <section id="contact" class="py-20 relative">
+        <div class="container mx-auto px-6 max-w-4xl reveal">
+            <div class="glass-card rounded-3xl p-8 md:p-12 text-center">
+                <h2 class="text-3xl font-display font-bold text-white mb-4">Benimle İletişime Geçin</h2>
+                <p class="text-gray-400 mb-8">Staj olanakları, yenilikçi projeler veya sadece teknoloji üzerine sohbet
+                    etmek için mesaj gönderebilirsiniz.</p>
+
+                <form id="contact-form" class="space-y-4 max-w-xl mx-auto mb-10 text-left">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" placeholder="Adınız Soyadınız"
+                            class="w-full bg-darker border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-neon-blue transition-colors">
+                        <input type="email" placeholder="E-posta Adresiniz"
+                            class="w-full bg-darker border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-neon-blue transition-colors">
+                    </div>
+                    <textarea rows="4" placeholder="Mesajınız..."
+                        class="w-full bg-darker border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-neon-blue transition-colors resize-none"></textarea>
+                    <button type="submit" class="w-full btn-primary text-white font-bold py-3 rounded-xl">Mesaj
+                        Gönder</button>
+                </form>
+
+                <div class="flex justify-center items-center gap-6 border-t border-white/10 pt-8 mt-8">
+                    <a href="#"
+                        class="text-gray-400 hover:text-white transition-colors p-2 bg-gray-800/50 rounded-full hover:bg-neon-blue/20">
+                        <i data-lucide="github" class="w-6 h-6"></i>
+                    </a>
+                    <a href="#"
+                        class="text-gray-400 hover:text-white transition-colors p-2 bg-gray-800/50 rounded-full hover:bg-neon-blue/20">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </a>
+                    <a href="mailto:ornek@email.com"
+                        class="text-gray-400 hover:text-white transition-colors p-2 bg-gray-800/50 rounded-full hover:bg-neon-blue/20">
+                        <i data-lucide="mail" class="w-6 h-6"></i>
+                    </a>
+                </div>
+                <p class="text-gray-600 text-sm mt-6">© 2026 Servet. Tüm hakları saklıdır. Geleneksel sorunlara, modern
+                    çözümler.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        // Close mobile menu on click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // Form Submission Prevent Default (Demo)
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Mesajınız başarıyla simüle edildi! Gerçek kullanımda buraya bir backend entegrasyonu (örn: Formspree veya PHP) gerekecektir.');
+            e.target.reset();
+        });
+
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 150;
+
+            revealElements.forEach((el) => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+    </script>
+</body>
+
 </html>
